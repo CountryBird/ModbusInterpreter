@@ -51,12 +51,30 @@ BOOL CModbusInterpreterView::PreCreateWindow(CREATESTRUCT& cs)
 
 // CModbusInterpreterView 그리기
 
-void CModbusInterpreterView::OnDraw(CDC* /*pDC*/)
+void CModbusInterpreterView::OnDraw(CDC* pDC)
 {
 	CModbusInterpreterDoc* pDoc = GetDocument();
 	ASSERT_VALID(pDoc);
 	if (!pDoc)
 		return;
+
+	// 배경색 채우기
+	CRect rect;
+	GetClientRect(&rect);
+	pDC->FillSolidRect(&rect, RGB(255, 255, 255));
+
+	// 텍스트 출력
+	pDC->TextOutW(10, 10, L"Modbus Interpreter View");
+
+	// 선 그리기
+	pDC->MoveTo(50, 100);
+	pDC->LineTo(200, 200);
+
+	// 사각형 그리기 
+	pDC->Rectangle(250, 100, 400, 200);
+
+	// 원 그리기
+	pDC->Ellipse(450, 100, 550, 200);
 
 	// TODO: 여기에 원시 데이터에 대한 그리기 코드를 추가합니다.
 }
